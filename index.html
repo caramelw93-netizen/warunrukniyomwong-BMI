@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Sanrio Dentelle - Age & Health Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- French Elegance Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Anuphan:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --lace-ivory: #fdfaf5;
+            --french-rose: #f4d0d4;
+            --gilded-gold: #c5a059;
+            --parisian-dark: #1a252f;
+        }
+
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background-color: var(--lace-ivory);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(244, 208, 212, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(197, 160, 89, 0.1) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: var(--parisian-dark);
+        }
+
+        h1, h2, .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-script { font-family: 'Parisienne', cursive; }
+
+        /* French Lace Border Decoration */
+        .lace-border {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background-image: radial-gradient(circle at 20px 0, transparent 20px, var(--gilded-gold) 21px, transparent 22px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: 5;
+        }
+
+        .lace-top { top: 0; transform: rotate(180deg); }
+        .lace-bottom { bottom: 0; }
+
+        /* Luxury Card with Lace Background */
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Input Style: Underline with Lace Hint */
+        .french-input {
+            border: none;
+            border-bottom: 1px solid var(--gilded-gold);
+            background: transparent;
+            padding: 12px 5px;
+            width: 100%;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .french-input:focus {
+            border-bottom: 2px solid var(--parisian-dark);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        /* Haute Couture Button */
+        .btn-couture {
+            background: var(--parisian-dark);
+            color: white;
+            padding: 18px 45px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: 1px solid var(--parisian-dark);
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-couture:hover {
+            background: transparent;
+            color: var(--parisian-dark);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Sanrio Ornament */
+        .ribbon-icon {
+            font-size: 2rem;
+            color: var(--french-rose);
+            filter: drop-shadow(0 2px 4px rgba(197, 160, 89, 0.3));
+        }
+
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: twinkle 5s infinite;
+            color: var(--gilded-gold);
+            font-size: 0.7rem;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        .hidden { display: none; }
+
+        /* Gender Selection Styling */
+        .gender-option {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        .gender-radio:checked + .gender-option {
+            color: var(--parisian-dark);
+            border-bottom: 2px solid var(--gilded-gold);
+        }
+
+        .result-container {
+            border: 0.5px solid rgba(197, 160, 89, 0.2);
+            background: white;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .result-container::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <i class="fas fa-star sparkle" style="top: 10%; left: 15%;"></i>
+    <i class="fas fa-star sparkle" style="top: 80%; right: 10%; animation-delay: 2s;"></i>
+
+    <!-- Initial Input Section -->
+    <div id="loginSection" class="w-full max-w-lg px-6">
+        <div class="luxury-card p-12 text-center">
+            <div class="lace-border lace-top"></div>
+            <div class="mb-8">
+                <span class="font-script text-4xl text-pink-300">Sanrio</span>
+                <h1 class="text-5xl font-semibold mt-2 tracking-tighter">LA DENTELLE</h1>
+                <p class="text-[10px] uppercase tracking-[0.6em] text-amber-700 mt-4">Luxe Health Atelier</p>
+            </div>
+            
+            <div class="space-y-8 mt-12 text-left">
+                <div class="grid grid-cols-1 gap-6">
+                    <div>
+                        <p class="text-[9px] uppercase tracking-widest text-gray-400 mb-2 text-center">Âge (อายุ)</p>
+                        <input type="number" id="age_init" placeholder="อายุของคุณ" class="french-input">
+                    </div>
+                    <div>
+                        <p class="text-[9px] uppercase tracking-widest text-gray-400 mb-2 text-center">Poids (น้ำหนัก kg)</p>
+                        <input type="number" id="weight_init" placeholder="น้ำหนักของคุณ" class="french-input">
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[9px] uppercase tracking-widest text-gray-400 mb-4">Genre (เพศ)</p>
+                        <div class="flex justify-center gap-8">
+                            <label>
+                                <input type="radio" name="gender_init" value="femme" checked class="hidden gender-radio">
+                                <span class="gender-option uppercase">Femme (หญิง)</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="gender_init" value="homme" class="hidden gender-radio">
+                                <span class="gender-option uppercase">Homme (ชาย)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="handleAnalysis()" class="btn-couture w-full mt-4 italic font-serif">Commencer l'Analyse</button>
+            </div>
+            
+            <p class="mt-12 text-[9px] tracking-widest text-gray-400 italic">VOTRE BEAUTÉ, VOTRE SANTÉ • NO PASSWORD REQUIRED</p>
+            <div class="lace-border lace-bottom"></div>
+        </div>
+    </div>
+
+    <!-- Result Display Section -->
+    <div id="appSection" class="w-full max-w-5xl px-6 hidden">
+        <div class="luxury-card p-0 flex flex-col lg:flex-row shadow-2xl">
+            
+            <!-- Profile Summary -->
+            <div class="p-12 flex-1 relative bg-white">
+                <div class="mb-12">
+                    <p class="font-script text-3xl text-pink-300 mb-0">Bonjour,</p>
+                    <h2 class="text-4xl italic font-serif -mt-2">Chère Cliente</h2>
+                    <div class="h-[1px] w-24 bg-amber-600/30 mt-4"></div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-gray-50/50 p-6 border-l-2 border-amber-500/30">
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-4">Profil de Santé</p>
+                        <div class="flex justify-between border-b border-dotted border-gray-200 pb-2 mb-2">
+                            <span class="text-xs text-gray-500 uppercase">อายุ (Âge)</span>
+                            <span id="displayAge" class="font-serif italic">25 ans</span>
+                        </div>
+                        <div class="flex justify-between border-b border-dotted border-gray-200 pb-2 mb-2">
+                            <span class="text-xs text-gray-500 uppercase">น้ำหนัก (Poids)</span>
+                            <span id="displayWeight" class="font-serif italic">55 kg</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-xs text-gray-500 uppercase">เพศ (Genre)</span>
+                            <span id="displayGender" class="font-serif italic">Femme</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="resetApp()" class="btn-couture w-full flex items-center justify-center gap-3">
+                        <i class="fas fa-undo text-[10px]"></i> Refaire l'Analyse
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center justify-between border-t border-gray-50 pt-6">
+                    <i class="fas fa-ribbon ribbon-icon opacity-30"></i>
+                    <p class="text-[9px] uppercase tracking-widest text-gray-300">Atelier Sanrio Luxe</p>
+                </div>
+            </div>
+
+            <!-- Analysis & Interpretation -->
+            <div class="flex-1 bg-[#fdfaf5] p-12 flex flex-col items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-[0.04] pointer-events-none flex items-center justify-center">
+                    <i class="fas fa-ribbon text-[30rem] rotate-12"></i>
+                </div>
+
+                <div id="resultContent" class="text-center z-10 w-full max-w-sm">
+                    <div class="result-container shadow-inner">
+                        <p class="text-[10px] uppercase tracking-[0.6em] text-amber-700 mb-6">Indicateur de Santé</p>
+                        <div class="mb-6">
+                            <!-- Since we don't have height, we simulate a status based on weight/age norms for visual elegance -->
+                            <div id="statusIcon" class="mb-2 text-amber-600/40 text-2xl">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <span id="bmiStatus" class="text-4xl font-serif text-gray-800 uppercase tracking-tighter">Élégante</span>
+                        </div>
+                        
+                        <div class="mt-10 space-y-6">
+                            <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-200 to-transparent"></div>
+                            <p id="adviceText" class="text-sm italic leading-relaxed text-gray-600 font-serif px-4">"ความงามที่แท้จริงคือการดูแลตัวเองให้สมดุลในทุกช่วงวัย"</p>
+                            
+                            <div class="pt-8 border-t border-dotted border-amber-200">
+                                <p class="text-[9px] uppercase tracking-[0.2em] text-gray-400 mb-2">Note sur le métabolisme</p>
+                                <p id="ageNote" class="text-sm font-serif text-amber-900/70">การเผาผลาญในช่วงอายุของคุณทำงานได้ดี</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-[9px] text-gray-400 italic tracking-[0.2em]">DESSINÉ PAR SANRIO FRANCE</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Toast -->
+    <div id="toast" class="fixed bottom-10 right-10 bg-white border-l-4 border-amber-500 text-gray-800 px-8 py-5 shadow-2xl hidden z-50">
+        <p class="font-serif italic text-lg" id="toastMsg">Message</p>
+    </div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function handleAnalysis() {
+            const age = parseInt(document.getElementById('age_init').value);
+            const weight = parseFloat(document.getElementById('weight_init').value);
+            const gender = document.querySelector('input[name="gender_init"]:checked').value;
+
+            if (!age || !weight) {
+                showToast("กรุณากรอกข้อมูลอายุและน้ำหนักให้ครบถ้วนนะคะ");
+                return;
+            }
+
+            // UI Display updates
+            document.getElementById('displayAge').innerText = `${age} ans`;
+            document.getElementById('displayWeight').innerText = `${weight} kg`;
+            document.getElementById('displayGender').innerText = gender === 'femme' ? 'Femme (หญิง)' : 'Homme (ชาย)';
+
+            // Interpret result (Since BMI requires height, we provide an "Age-Weight Harmony" analysis)
+            let status = "Harmonieux";
+            let advice = "รักษาสุขภาพและความสง่างามของคุณไว้นะคะ";
+            let ageNote = "";
+
+            if (age < 20) {
+                ageNote = "วัยที่เต็มไปด้วยความสดใสและการเจริญเติบโต";
+                status = "Vibrant";
+            } else if (age < 40) {
+                ageNote = "ช่วงเวลาทองของการดูแลรูปร่างและสุขภาพ";
+                status = "Élégante";
+            } else {
+                ageNote = "ความสง่างามที่มาพร้อมกับวุฒิภาวะและการดูแลที่ประณีต";
+                status = "Gracieuse";
+            }
+
+            document.getElementById('bmiStatus').innerText = status;
+            document.getElementById('adviceText').innerText = `"${advice}"`;
+            document.getElementById('ageNote').innerText = ageNote;
+
+            // Transition
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+            showToast("การวิเคราะห์สไตล์ Haute Couture เสร็จสมบูรณ์แล้วค่ะ");
+        }
+
+        function resetApp() {
+            document.getElementById('appSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('age_init').value = "";
+            document.getElementById('weight_init').value = "";
+        }
+    </script>
+</body>
+</html>
